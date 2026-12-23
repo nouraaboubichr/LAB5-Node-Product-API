@@ -45,3 +45,5 @@ route inexistante renvoie 404.
 Le fichier test/api.test.js démarre un serveur isolé sur un port disponible et
 vérifie CRUD, validation, erreurs, non-réutilisation des identifiants et Swagger.
 La collection Postman incluse peut également être importée et exécutée via Runner.
+<img width="661" height="326" alt="image" src="https://github.com/user-attachments/assets/f3b0e5a8-416a-4168-a87f-13ed836cad71" />
+
