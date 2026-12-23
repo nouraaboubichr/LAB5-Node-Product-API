@@ -1,0 +1,20 @@
+{
+  "name": "node-product-api",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "swagger": "node swagger.js",
+    "test": "node --test"
+  },
+  "engines": {"node": ">=20"},
+  "dependencies": {
+    "express": "^4.21.2",
+    "dotenv": "^16.4.7",
+    "express-validator": "^7.2.1",
+    "swagger-ui-express": "^5.0.1",
+    "swagger-autogen": "^2.23.7"
+  }
+}

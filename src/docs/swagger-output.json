@@ -1,0 +1,262 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Product API - LAB 5",
+    "version": "1.0.0",
+    "description": "Documentation REST de gestion des produits"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Serveur local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Products",
+      "description": "Gestion des produits"
+    }
+  ],
+  "paths": {
+    "/api/products/{id}": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Obtenir un produit par ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produit trouvé"
+          },
+          "400": {
+            "description": "Identifiant invalide"
+          },
+          "404": {
+            "description": "Produit non trouvé"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Mettre à jour un produit",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produit mis à jour"
+          },
+          "400": {
+            "description": "Données invalides"
+          },
+          "404": {
+            "description": "Produit non trouvé"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductInput"
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Modifier partiellement un produit",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produit modifié"
+          },
+          "400": {
+            "description": "Données invalides"
+          },
+          "404": {
+            "description": "Produit non trouvé"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductPatch"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Supprimer un produit",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Produit supprimé"
+          },
+          "400": {
+            "description": "Identifiant invalide"
+          },
+          "404": {
+            "description": "Produit non trouvé"
+          }
+        }
+      }
+    },
+    "/api/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Lister tous les produits",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Liste des produits"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Créer un produit",
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Produit créé"
+          },
+          "400": {
+            "description": "Données invalides"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductInput"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProductInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "price",
+          "stock"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Écran Samsung"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "example": 2500
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 20
+          }
+        }
+      },
+      "ProductPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Écran Samsung"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "example": 2500
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 20
+          }
+        }
+      },
+      "Product": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ProductInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
